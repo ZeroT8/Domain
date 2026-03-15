@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#" class="brand">
+        <span class="brand__icon">🧴</span>
+        <span class="brand__name" data-i18n="brandName">Modern Shop</span>
+      </a>
+
+      <div class="topbar__actions">
+        <div class="search">
+          <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search perfumes..." data-i18n-aria-label="searchAria" aria-label="Search products" />
+          <button id="clearSearch" class="search__clear" aria-label="Clear search">✕</button>
+        </div>
+
+        <label class="select language">
+          <span class="select__label" aria-hidden="true">🌐</span>
+          <select id="langSelect" class="select__control" aria-label="Select language">
+            <option value="en">🇬🇧 English</option>
+            <option value="km">🇰🇭 ខ្មែរ</option>
+            <option value="zh">🇨🇳 中文</option>
+          </select>
+        </label>
+
+        <button id="cartToggle" class="cart-btn" aria-label="Open cart">
+          <span class="cart-btn__icon">🛒</span>
+          <span id="cartBadge" class="cart-btn__badge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero__content">
+        <h1 class="hero__title" data-i18n="heroTitle">Discover your signature scent</h1>
+        <p class="hero__subtitle" data-i18n="heroSubtitle">A curated selection of perfumes to match your mood.</p>
+        <div class="hero__actions">
+          <a href="#products" class="btn btn--primary" data-i18n="browseProducts">Browse Perfumes</a>
+          <a href="#features" class="btn btn--secondary" data-i18n="learnMore">Learn More</a>
+        </div>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="card-sample">
+          <img src="https://picsum.photos/420/340?random=1" alt="Sample perfume" class="card-sample__img" />
+          <div class="card-sample__info">
+            <strong class="card-sample__name" data-i18n="sampleProductName">Signature Blend</strong>
+            <span class="card-sample__price" data-i18n="sampleProductPrice">$89</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2 class="section-title" data-i18n="featuresTitle">Why shop with us?</h2>
+      <div class="features__grid">
+        <div class="feature">
+          <span class="feature__icon">⚡</span>
+          <h3 class="feature__title" data-i18n="feature1Title">Fast, secure checkout</h3>
+          <p class="feature__desc" data-i18n="feature1Desc">Add your favorite fragrance and complete your order in seconds.</p>
+        </div>
+        <div class="feature">
+          <span class="feature__icon">✅</span>
+          <h3 class="feature__title" data-i18n="feature2Title">Authentic scents</h3>
+          <p class="feature__desc" data-i18n="feature2Desc">Each perfume is verified for quality and crafted for lasting impressions.</p>
+        </div>
+        <div class="feature">
+          <span class="feature__icon">🚚</span>
+          <h3 class="feature__title" data-i18n="feature3Title">Fast delivery</h3>
+          <p class="feature__desc" data-i18n="feature3Desc">Track your order from checkout to doorstep with real-time updates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products">
+      <div class="products__header">
+        <h2 class="section-title" data-i18n="productsTitle">Featured perfumes</h2>
+        <div class="products__controls">
+          <label class="select">
+            <span class="select__label" data-i18n="sortBy">Sort by</span>
+            <select id="sortSelect" class="select__control" aria-label="Sort products">
+              <option value="default" data-i18n="sortRecommended">Recommended</option>
+              <option value="priceLow" data-i18n="sortLowToHigh">Price: Low to High</option>
+              <option value="priceHigh" data-i18n="sortHighToLow">Price: High to Low</option>
+              <option value="name" data-i18n="sortName">Name</option>
+            </select>
+          </label>
+          <button id="resetFilters" class="btn btn--ghost" data-i18n="reset">Reset</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid" role="list"></div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <h3 class="empty-state__title" data-i18n="emptyTitle">No products match your search.</h3>
+        <p class="empty-state__desc" data-i18n="emptyDesc">Try adjusting your search term or resetting filters.</p>
+        <button id="emptyReset" class="btn btn--primary" data-i18n="emptyButton">Show all products</button>
+      </div>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <div>
+        <h2 class="cart-drawer__title" data-i18n="cartTitle">Your cart</h2>
+        <p class="cart-drawer__subtitle" id="cartSubtitle" data-i18n="cartEmpty">Add items to get started.</p>
+      </div>
+      <button id="closeCart" class="cart-drawer__close" aria-label="Close cart">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items" role="list"></div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-summary">
+        <span class="cart-summary__label" data-i18n="subtotal">Subtotal</span>
+        <span class="cart-summary__value" id="cartTotal">$0.00</span>
+      </div>
+      <button id="checkout" class="btn btn--primary btn--full" disabled data-i18n="checkout">Checkout</button>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay" hidden></div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <span class="footer__brand" data-i18n="brandName">Modern Shop</span>
+        <p class="footer__tag" data-i18n="footerTag">A demo storefront built for speed and clarity.</p>
+      </div>
+      <div class="footer__links">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#products" data-i18n="navProducts">Products</a>
+        <a href="#" id="helpLink" data-i18n="navHelp">Help</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
